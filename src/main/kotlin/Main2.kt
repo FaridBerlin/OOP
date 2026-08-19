@@ -9,11 +9,11 @@ fun main() {
 
 }
 open class Vehicle(val name: String, val color: String) {
-    fun move() {
+   open fun move() {
         println("$name is moving.")
     }
 
-    fun stop() {
+   open fun stop() {
         println("$name is stopping.")
     }
 }
@@ -23,5 +23,11 @@ class Car(name: String, color: String, val engines: Int, val doors: Int) : Vehic
 }
 
 class Truck(name: String, color: String, val engines: Int, val doors: Int) : Vehicle(name, color) {
-
+    override fun move() {
+        drive()
+        super.move()
+    }
+    fun drive() {
+        println("The truck is driving.")
+    }
 }
